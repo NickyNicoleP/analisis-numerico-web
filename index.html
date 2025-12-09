@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Numérico Aplicado - Nicky Nicole</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-calculator me-2"></i>
+                <span>Análisis Numérico</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio"><i class="bi bi-house-door"></i> Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ecuaciones"><i class="bi bi-graph-up"></i> Solución de Ecuaciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#interpolacion"><i class="bi bi-thermometer-half"></i> Interpolación</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#integracion"><i class="bi bi-pentagon"></i> Integración</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#repositorio"><i class="bi bi-github"></i> Repositorio</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container mt-5 pt-4">
+        <!-- Sección de bienvenida -->
+        <section id="inicio" class="py-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold text-primary mb-3">
+                        <i class="bi bi-calculator"></i> Análisis Numérico Aplicado
+                    </h1>
+                    <p class="lead mb-4">
+                        Bienvenido a esta aplicación interactiva que muestra ejemplos prácticos de métodos numéricos aplicados a problemas reales.
+                        <br><strong>Creado por: Nicky Nicole</strong>
+                    </p>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Explora tres métodos fundamentales:</strong> Solución de ecuaciones, interpolación numérica e integración numérica.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de métodos -->
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-primary shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0"><i class="bi bi-graph-up"></i> Solución de Ecuaciones</h4>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Aplicación en Finanzas</h5>
+                            <p class="card-text">Calcula la tasa de interés necesaria para alcanzar un objetivo de inversión utilizando métodos de Bisección y Newton-Raphson.</p>
+                            <div class="d-grid">
+                                <a href="#ecuaciones" class="btn btn-outline-primary">Explorar Método</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-success shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0"><i class="bi bi-thermometer-half"></i> Interpolación</h4>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Aplicación en Meteorología</h5>
+                            <p class="card-text">Predice temperaturas en horas intermedias usando el polinomio interpolador de Lagrange a partir de datos discretos.</p>
+                            <div class="d-grid">
+                                <a href="#interpolacion" class="btn btn-outline-success">Explorar Método</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-warning shadow-sm">
+                        <div class="card-header bg-warning text-white">
+                            <h4 class="mb-0"><i class="bi bi-pentagon"></i> Integración Numérica</h4>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Aplicación en Topografía</h5>
+                            <p class="card-text">Calcula el área de terrenos irregulares utilizando la Regla del Trapecio y la Regla de Simpson para valuación de terrenos.</p>
+                            <div class="d-grid">
+                                <a href="#integracion" class="btn btn-outline-warning">Explorar Método</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Método 1: Solución de Ecuaciones -->
+        <section id="ecuaciones" class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-primary text-white">
+                            <h2 class="mb-0"><i class="bi bi-graph-up me-2"></i> 1. Solución de Ecuaciones</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-4">
+                                <div class="col-md-8">
+                                    <h4 class="text-primary">Aplicación: Cálculo del punto de equilibrio en finanzas</h4>
+                                    <p class="lead">Determinar la tasa de interés necesaria para alcanzar un objetivo de inversión.</p>
+                                    <p>Este problema se modela con la ecuación: <code>inversión × (1 + tasa)^tiempo = objetivo</code></p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="alert alert-primary">
+                                        <i class="bi bi-currency-dollar display-6"></i>
+                                        <h5>Problema financiero</h5>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-sliders"></i> Parámetros de inversión</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="inversion" class="form-label">Inversión inicial: <span id="inversion-value" class="badge bg-primary">5000</span> $</label>
+                                                <input type="range" class="form-range" id="inversion" min="1000" max="10000" step="500" value="5000">
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="objetivo" class="form-label">Objetivo final: <span id="objetivo-value" class="badge bg-primary">8000</span> $</label>
+                                                <input type="range" class="form-range" id="objetivo" min="6000" max="15000" step="500" value="8000">
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <label for="tiempo" class="form-label">Período: <span id="tiempo-value" class="badge bg-primary">5</span> años</label>
+                                                <input type="range" class="form-range" id="tiempo" min="1" max="10" step="1" value="5">
+                                            </div>
+                                            
+                                            <div class="d-grid gap-2 d-md-flex">
+                                                <button id="calcular-biseccion" class="btn btn-primary flex-fill">
+                                                    <i class="bi bi-aspect-ratio"></i> Calcular con Bisección
+                                                </button>
+                                                <button id="calcular-newton" class="btn btn-success flex-fill">
+                                                    <i class="bi bi-lightning"></i> Calcular con Newton-Raphson
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-list-check"></i> Iteraciones del método</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="iteraciones" class="iterations-box">
+                                                <p class="text-muted">Las iteraciones aparecerán aquí después de calcular.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-6">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-calculator"></i> Resultados</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="resultado-ecuacion" class="result-box">
+                                                <div class="text-center text-muted">
+                                                    <i class="bi bi-graph-up display-4"></i>
+                                                    <p class="mt-2">Selecciona un método para calcular la tasa de interés requerida.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Visualización de la función</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <canvas id="grafico-ecuacion"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Método 2: Interpolación -->
+        <section id="interpolacion" class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-success text-white">
+                            <h2 class="mb-0"><i class="bi bi-thermometer-half me-2"></i> 2. Interpolación Numérica</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-4">
+                                <div class="col-md-8">
+                                    <h4 class="text-success">Aplicación: Predicción de temperatura en meteorología</h4>
+                                    <p class="lead">Estimar la temperatura en horas intermedias a partir de mediciones discretas.</p>
+                                    <p>Utilizamos el polinomio de Lagrange para construir una función que pase por todos los puntos conocidos.</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="alert alert-success">
+                                        <i class="bi bi-cloud-sun display-6"></i>
+                                        <h5>Predicción meteorológica</h5>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-sliders"></i> Control de interpolación</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="hora-interpolacion" class="form-label">Hora a predecir: <span id="hora-interpolacion-value" class="badge bg-success">14.5</span> h</label>
+                                                <input type="range" class="form-range" id="hora-interpolacion" min="0" max="24" step="0.5" value="14.5">
+                                            </div>
+                                            
+                                            <div class="d-grid gap-2 mb-4">
+                                                <button id="calcular-interpolacion" class="btn btn-success">
+                                                    <i class="bi bi-thermometer-sun"></i> Calcular Temperatura
+                                                </button>
+                                                <button id="generar-datos" class="btn btn-outline-success">
+                                                    <i class="bi bi-arrow-clockwise"></i> Generar Nuevos Datos
+                                                </button>
+                                            </div>
+                                            
+                                            <div class="card">
+                                                <div class="card-header bg-light">
+                                                    <h6 class="mb-0"><i class="bi bi-table"></i> Datos de temperatura</h6>
+                                                </div>
+                                                <div class="card-body p-0">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-hover mb-0">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th>Hora</th>
+                                                                    <th>Temperatura (°C)</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="datos-temperatura">
+                                                                <!-- Los datos se generarán dinámicamente -->
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-7">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-calculator"></i> Resultados</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="resultado-interpolacion" class="result-box">
+                                                <div class="text-center text-muted">
+                                                    <i class="bi bi-thermometer display-4"></i>
+                                                    <p class="mt-2">Selecciona una hora y haz clic en "Calcular Temperatura".</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-graph-up"></i> Polinomio interpolador</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="polinomio" class="polynomial-box">
+                                                <p class="text-muted">El polinomio interpolador aparecerá aquí después del cálculo.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Gráfico de interpolación</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <canvas id="grafico-interpolacion"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Método 3: Integración Numérica -->
+        <section id="integracion" class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-warning text-dark">
+                            <h2 class="mb-0"><i class="bi bi-pentagon me-2"></i> 3. Integración Numérica</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-4">
+                                <div class="col-md-8">
+                                    <h4 class="text-warning">Aplicación: Cálculo del área de terrenos irregulares en topografía</h4>
+                                    <p class="lead">Calcular el área de un terreno con forma irregular para valuación.</p>
+                                    <p>El terreno se modela como una función continua y el área se aproxima con métodos numéricos.</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-map display-6"></i>
+                                        <h5>Topografía y medición</h5>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-sliders"></i> Configuración</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="intervalos" class="form-label">Número de intervalos: <span id="intervalos-value" class="badge bg-warning">8</span></label>
+                                                <input type="range" class="form-range" id="intervalos" min="2" max="20" step="2" value="8">
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <h6>Forma del terreno:</h6>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="terreno" id="valle" value="valle" checked>
+                                                    <label class="form-check-label" for="valle">
+                                                        <i class="bi bi-moon"></i> Valle (función cuadrática)
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="terreno" id="colina" value="colina">
+                                                    <label class="form-check-label" for="colina">
+                                                        <i class="bi bi-mountain"></i> Colina (función sinusoidal)
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="terreno" id="irregular" value="irregular">
+                                                    <label class="form-check-label" for="irregular">
+                                                        <i class="bi bi-geo-alt"></i> Irregular (función combinada)
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-grid gap-2">
+                                                <button id="calcular-trapecio" class="btn btn-warning">
+                                                    <i class="bi bi-square"></i> Regla del Trapecio
+                                                </button>
+                                                <button id="calcular-simpson" class="btn btn-outline-warning">
+                                                    <i class="bi bi-slash-circle"></i> Regla de Simpson
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-table"></i> Comparación de métodos</h5>
+                                        </div>
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover mb-0">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>Método</th>
+                                                            <th>Área (m²)</th>
+                                                            <th>Error relativo</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="datos-comparacion">
+                                                        <!-- Los datos se generarán dinámicamente -->
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-7">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-calculator"></i> Resultados</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="resultado-integracion" class="result-box">
+                                                <div class="text-center text-muted">
+                                                    <i class="bi bi-rulers display-4"></i>
+                                                    <p class="mt-2">Selecciona un método para calcular el área del terreno.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Visualización del terreno</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <canvas id="grafico-integracion"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del repositorio -->
+        <section id="repositorio" class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h3 class="mb-0"><i class="bi bi-github me-2"></i> Repositorio del Proyecto</h3>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="row">
+                                <div class="col-md-8 mx-auto">
+                                    <i class="bi bi-github display-1 text-dark mb-3"></i>
+                                    <h4 class="mb-3">Código fuente disponible en GitHub</h4>
+                                    <p class="lead mb-4">Este proyecto está disponible como código abierto. Puedes clonar, modificar y mejorar la aplicación.</p>
+                                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                        <a href="https://github.com/NickyNicoleP/analisis-numerico-web" class="btn btn-dark btn-lg" target="_blank">
+                                            <i class="bi bi-box-arrow-up-right me-2"></i> Ver en GitHub
+                                        </a>
+                                        <button id="descargar-codigo" class="btn btn-outline-dark btn-lg">
+                                            <i class="bi bi-download me-2"></i> Descargar Código
+                                        </button>
+                                    </div>
+                                    <div class="mt-4">
+                                        <div class="alert alert-info">
+                                            <i class="bi bi-info-circle me-2"></i>
+                                            <strong>Tecnologías utilizadas:</strong> HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <p><strong>GitHub Pages:</strong> 
+                                            <a href="https://nickynicolep.github.io/analisis-numerico-web/" target="_blank">
+                                                https://nickynicolep.github.io/analisis-numerico-web/
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-calculator"></i> Análisis Numérico Aplicado</h5>
+                    <p class="mb-0">Ejemplos prácticos de métodos numéricos implementados con tecnologías web modernas.</p>
+                    <p class="mt-2"><strong>Creado por:</strong> Nicky Nicole</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Métodos Implementados</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success"></i> Bisección y Newton-Raphson</li>
+                        <li><i class="bi bi-check-circle text-success"></i> Interpolación de Lagrange</li>
+                        <li><i class="bi bi-check-circle text-success"></i> Trapecio y Simpson</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="https://github.com/NickyNicoleP" class="btn btn-outline-light btn-sm" target="_blank">
+                            <i class="bi bi-github"></i> GitHub Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light my-3">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Análisis Numérico Aplicado - Nicky Nicole. Todos los métodos implementados con fines educativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón para volver arriba -->
+    <button id="btn-top" class="btn btn-primary rounded-circle shadow" title="Volver arriba">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Métodos numéricos -->
+    <script src="methods.js"></script>
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>

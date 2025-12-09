@@ -1,0 +1,232 @@
+/* Estilos personalizados para la aplicación de Análisis Numérico */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    padding-top: 76px; /* Compensar navbar fija */
+    scroll-behavior: smooth;
+}
+
+/* Secciones */
+section {
+    scroll-margin-top: 80px; /* Para que la navegación no cubra el título */
+}
+
+/* Tarjetas de métodos */
+.card {
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-header {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* Cajas de resultados */
+.result-box {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--primary-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-box p {
+    margin-bottom: 0.5rem;
+}
+
+/* Cajas de iteraciones y polinomios */
+.iterations-box, .polynomial-box {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+/* Gráficos */
+canvas {
+    width: 100% !important;
+    height: 300px !important;
+    border-radius: 8px;
+}
+
+/* Botón para volver arriba */
+#btn-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    z-index: 1000;
+    display: none;
+}
+
+#btn-top:hover {
+    transform: scale(1.1);
+}
+
+/* Sliders personalizados */
+.form-range::-webkit-slider-thumb {
+    background-color: var(--primary-color);
+}
+
+.form-range::-moz-range-thumb {
+    background-color: var(--primary-color);
+}
+
+/* Tablas responsivas */
+.table-responsive {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.table th {
+    background-color: rgba(0, 0, 0, 0.02);
+    font-weight: 600;
+}
+
+/* Badges personalizados */
+.badge {
+    font-size: 0.9em;
+    padding: 0.4em 0.8em;
+}
+
+/* Alerts personalizados */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+/* Navbar personalizada */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #fff !important;
+    opacity: 0.9;
+}
+
+/* Estilos específicos para cada método */
+#ecuaciones .result-box {
+    border-left-color: var(--primary-color);
+}
+
+#interpolacion .result-box {
+    border-left-color: var(--success-color);
+}
+
+#integracion .result-box {
+    border-left-color: var(--warning-color);
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body {
+        padding-top: 66px;
+    }
+    
+    section {
+        scroll-margin-top: 70px;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Efecto de hover en botones */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para rangos */
+.form-range {
+    height: 1.5rem;
+    padding: 0;
+}
+
+.form-range:focus {
+    outline: none;
+}
+
+/* Estilo para radios */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Estilo para la sección de bienvenida */
+#inicio {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+footer {
+    border-top: 5px solid var(--primary-color);
+}
+
+/* Estilo para código */
+code {
+    background-color: #f1f3f4;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: #d63384;
+}
